@@ -1,40 +1,120 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>نبض 360 | أخبار السودان</title>
-<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نبض 360 | NABD360</title>
 <style>
-body{font-family:system-ui;margin:0;background:#f6f6f6}
-header{background:#b91c1c;color:#fff;padding:20px;text-align:center}
-header h1{margin:0}
-nav{background:#111;color:#fff;padding:10px;text-align:center}
-nav a{color:#fff;margin:0 10px;text-decoration:none}
-main{max-width:900px;margin:20px auto;padding:0 15px}
-.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.card img{width:100%;border-radius:10px}
-.btn{display:inline-block;background:#b91c1c;color:#fff;padding:10px 18px;border-radius:20px;text-decoration:none}
-footer{text-align:center;padding:20px;color:#666}
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Tahoma,sans-serif}
+:root{--bg:#FFFBEB;--card:#fff;--text:#1c1917;--muted:#78716c;--line:#fde68a;--main:#047857;--gold:#D97706;--goldBg:#FEF3C7}
+body.dark{--bg:#0c1a16;--card:#142e27;--text:#fff;--muted:#a7f3d0;--line:#134e4a;--main:#10B981;--gold:#FBBF24;--goldBg:#422006}
+body{background:var(--bg);color:var(--text)}
+header{background:var(--main);position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.top{max-width:1100px;margin:auto;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{font-size:27px;font-weight:900;color:#fff}.logo span{color:#FBBF24}
+.logo small{display:block;font-size:11px;letter-spacing:3px;color:#D1FAE5}
+.actions{display:flex;gap:8px;align-items:center}
+.actions button,.menu-btn{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.15);color:#fff;padding:8px 12px;border-radius:999px;cursor:pointer;font-weight:700}
+.actions .login{background:#FBBF24;color:#1c1917;border-color:#FBBF24}
+.hero{max-width:1100px;margin:auto;padding:24px 16px 0}
+.hero h1{font-size:30px}.hero h1 span{color:var(--main)}
+.hero p{color:var(--muted);margin-top:6px}
+.cats{max-width:1100px;margin:auto;padding:16px;display:flex;gap:8px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{border:1px solid var(--line);background:var(--card);color:var(--text);padding:9px 16px;border-radius:999px;cursor:pointer;font-weight:700}
+.cat.active{background:var(--main);color:#fff;border-color:var(--main)}
+.grid{max-width:1100px;margin:auto;padding:0 16px 30px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer}
+.card img{width:100%;height:190px;object-fit:cover;display:block}
+.card-body{padding:14px}
+.tag{display:inline-block;background:var(--goldBg);color:var(--gold);font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;margin-bottom:8px}
+.card h3{font-size:18px;line-height:1.5;margin-bottom:8px}
+.card p{color:var(--muted);font-size:14px;line-height:1.7}
+.meta{margin-top:12px;font-size:12px;color:var(--muted);display:flex;gap:12px}
+.search-box{max-width:1100px;margin:12px auto 0;padding:0 16px;display:none}
+.search-box input{width:100%;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:16px;outline:none}
+footer{text-align:center;padding:24px;color:var(--muted);font-size:14px}
+/* القائمة الجانبية */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:20}
+.overlay.show{display:block}
+.sidebar{position:fixed;top:0;right:-300px;width:280px;height:100%;background:var(--card);z-index:30;transition:.3s;padding:20px;overflow-y:auto;box-shadow:-5px 0 20px rgba(0,0,0,.2)}
+.sidebar.open{right:0}
+.side-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.side-head b{font-size:22px}.side-head b span{color:var(--main)}
+.side-head button{border:none;background:var(--goldBg);color:var(--gold);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:18px;font-weight:900}
+.side-user{background:var(--main);color:#fff;padding:16px;border-radius:14px;margin-bottom:16px;text-align:center}
+.side-user b{font-size:17px}.side-user p{font-size:13px;opacity:.85;margin-top:4px}
+.side-user button{margin-top:10px;background:#FBBF24;color:#1c1917;border:none;padding:9px 18px;border-radius:999px;font-weight:800;cursor:pointer;width:100%}
+.side-link{display:flex;align-items:center;gap:12px;padding:13px 10px;border-radius:12px;cursor:pointer;font-weight:700;font-size:16px}
+.side-link:hover{background:var(--goldBg)}
+.side-link.active{background:var(--goldBg);color:var(--main)}
+.side-title{font-size:12px;color:var(--muted);margin:18px 10px 6px;font-weight:800}
+@media(max-width:600px){.hero h1{font-size:24px}.actions .hide{display:none}}
 </style>
 </head>
 <body>
-<header><h1>🔴 نبض 360</h1><p>أخبار السودان أول بأول</p></header>
-<nav><a href="/">الرئيسية</a><a href="/admin/">لوحة التحكم - انشر خبر</a></nav>
-<main>
-<div class="card">
-<h2>مرحباً بك في نبض 360 الجديد</h2>
-<p>هذا هو الموقع الجديد النضيف. من لوحة التحكم تقدر تنشر أخبار.</p>
-<a class="btn" href="/admin/">ادخل لوحة التحكم</a>
+<div class="overlay" id="overlay" onclick="closeMenu()"></div>
+<div class="sidebar" id="sidebar">
+<div class="side-head"><b>نبض <span>360</span></b><button onclick="closeMenu()">✕</button></div>
+<div class="side-user"><b>👋 أهلاً بيك في نبض 360</b><p>أخبار السودان أول بأول</p><button>تسجيل دخول</button></div>
+<div class="side-title">الأقسام</div>
+<div class="side-link active" onclick="goCat('جميع الأخبار',this)">🏠 الرئيسية</div>
+<div class="side-link" onclick="goCat('أخبار عاجلة',this)">⚡ أخبار عاجلة</div>
+<div class="side-link" onclick="goCat('سياسة',this)">🏛️ سياسة</div>
+<div class="side-link" onclick="goCat('اقتصاد',this)">💰 اقتصاد</div>
+<div class="side-link" onclick="goCat('مجتمع',this)">👥 مجتمع</div>
+<div class="side-link" onclick="goCat('رياضة',this)">⚽ رياضة</div>
+<div class="side-link" onclick="goCat('صحة',this)">💊 صحة</div>
+<div class="side-title">الموقع</div>
+<div class="side-link" onclick="toggleDark();closeMenu()">🌙 الوضع الليلي</div>
+<div class="side-link" onclick="toggleSearch();closeMenu()">🔍 بحث</div>
+<div class="side-link" onclick="alert('تواصل معنا: نبض 360 - أمدرمان')">💬 تواصل معنا</div>
+<div class="side-link" onclick="alert('نبض 360 - من أمدرمان لكل السودان ❤️')">ℹ️ عن نبض 360</div>
 </div>
-<div class="card">
-<h2>خبر تجريبي</h2>
-<p>الخرطوم تشهد استقراراً في الأوضاع اليوم...</p>
-</div>
-</main>
-<footer>© 2026 نبض 360 - جميع الحقوق محفوظة</footer>
+
+<header><div class="top">
+<button class="menu-btn" onclick="openMenu()">☰</button>
+<div class="logo">نبض <span>360</span><small>NABD360 • SUDAN</small></div>
+<div class="actions">
+<button onclick="toggleSearch()">🔍</button>
+<button onclick="toggleDark()">🌙</button>
+<button class="hide">English</button>
+<button class="login">تسجيل دخول</button>
+</div></div></header>
+
+<div class="search-box" id="searchBox"><input id="searchInput" placeholder="ابحث في الأخبار... مثلا: أمدرمان، دولار، الهلال" oninput="filter()"></div>
+
+<div class="hero"><h1>📰 أخبار <span>السودان</span></h1><p>أهم الأخبار، أول بأول - من أمدرمان لكل السودان</p></div>
+
+<div class="cats" id="cats"></div>
+<div class="grid" id="grid"></div>
+
+<footer>© 2026 نبض 360 - NABD360 | صُنع بحب في أمدرمان ❤️<br>nabd360ssd-irlf.netlify.app</footer>
+
 <script>
-if(window.netlifyIdentity){window.netlifyIdentity.on("init",user=>{if(!user){window.netlifyIdentity.on("login",()=>{document.location.href="/admin/";});}});}
+const cats=["جميع الأخبار","أخبار عاجلة","سياسة","اقتصاد","مجتمع","رياضة","صحة"];
+let active="جميع الأخبار";
+const news=[
+{cat:"أخبار عاجلة",t:"أمدرمان: عودة الحركة للأسواق وفتح المدارس من الصباح",d:"شهدت أسواق أمدرمان اليوم حركة نشطة وعودة الحياة لطبيعتها، مع فتح المدارس والمحال التجارية.",img:"https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800&q=80",time:"قبل 20 دقيقة"},
+{cat:"اقتصاد",t:"سعر الدولار اليوم في السوق الموازي.. آخر تحديث",d:"استقرار نسبي في أسعار العملات مقابل الجنيه السوداني، مع توقعات بتحرك طفيف خلال الأيام القادمة.",img:"https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&q=80",time:"قبل ساعة"},
+{cat:"مجتمع",t:"مبادرة شبابية لتنظيف شوارع أمدرمان بمشاركة 200 متطوع",d:"شباب أمدرمان يطلقون حملة نظافة وتشجير، بمشاركة واسعة من الأهالي والمدارس.",img:"https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=800&q=80",time:"قبل ساعتين"},
+{cat:"رياضة",t:"الهلال يستعد لمواجهة قوية في الدوري.. والجماهير متحمسة",d:"يواصل الهلال تدريباته استعداداً للمباراة القادمة، وسط حضور جماهيري كبير في التدريبات.",img:"https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=800&q=80",time:"قبل 3 ساعات"},
+{cat:"صحة",t:"نصائح لمواجهة موجة الحر في الخرطوم.. اشرب موية كتير",d:"وزارة الصحة تنصح المواطنين بالإكثار من شرب المياه وتجنب التعرض المباشر للشمس وقت الظهيرة.",img:"https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=800&q=80",time:"قبل 4 ساعات"},
+{cat:"سياسة",t:"لقاءات مكثفة حول مستقبل السودان.. ماذا يعني هذا لك؟",d:"تحليل مبسط لأهم اللقاءات السياسية، وماذا تعني للمواطن العادي في حياته اليومية.",img:"https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=800&q=80",time:"قبل 5 ساعات"},
+];
+function openMenu(){document.getElementById('sidebar').classList.add('open');document.getElementById('overlay').classList.add('show');}
+function closeMenu(){document.getElementById('sidebar').classList.remove('open');document.getElementById('overlay').classList.remove('show');}
+function goCat(c,el){document.querySelectorAll('.side-link').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');setCat(c);closeMenu();window.scrollTo({top:200,behavior:'smooth'});}
+function renderCats(){document.getElementById('cats').innerHTML=cats.map(c=>`<button class="cat ${c==active?'active':''}" onclick="setCat('${c}')">${c}</button>`).join('');}
+function setCat(c){active=c;renderCats();filter();}
+function toggleDark(){document.body.classList.toggle('dark');}
+function toggleSearch(){let s=document.getElementById('searchBox');s.style.display=s.style.display=='block'?'none':'block';if(s.style.display=='block')document.getElementById('searchInput').focus();}
+function filter(){
+let q=(document.getElementById('searchInput').value||'').toLowerCase();
+let list=news.filter(n=>(active=='جميع الأخبار'||n.cat==active)&&(n.t+n.d).toLowerCase().includes(q));
+document.getElementById('grid').innerHTML=list.map(n=>`<div class="card"><img src="${n.img}"><div class="card-body"><span class="tag">${n.cat}</span><h3>${n.t}</h3><p>${n.d}</p><div class="meta"><span>⏰ ${n.time}</span><span>👁️ نبض 360</span></div></div></div>`).join('')||'<p style="padding:20px">لا توجد نتائج</p>';
+}
+renderCats();filter();
 </script>
 </body>
 </html>
